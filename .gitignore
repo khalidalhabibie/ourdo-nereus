@@ -1,0 +1,41 @@
+# Secrets / local credentials / QGIS profile state
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+id_rsa
+id_ed25519
+*credentials*.json
+*token*.json
+ee-sdk-install.log
+*.sqlite
+*.sqlite3
+*.db
+
+# Outputs / temp / datasets
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.DS_Store
+sample-data/
+benchmark-data/
+benchmark-report.json
+polygon-fidelity.json
+*.zip
+*.tar.gz
+*.tif
+*.tiff
+*.gpkg
+*.nc
+*.vrt
+*.log
+*.tmp
+
+# Safe records (never commit raw scanner findings)
+gitleaks-report.json
+secret-scan-report.json
+SECURITY_AUDIT_LOCAL.json
