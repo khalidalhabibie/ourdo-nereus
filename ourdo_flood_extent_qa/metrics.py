@@ -34,7 +34,8 @@ def aggregate_counts(measurements):
         raise ValueError("No evaluated chips")
     counts = {key: sum(int(row[key]) for row in values) for key in ("tp", "fp", "fn", "tn")}
     total = sum(counts.values())
-    div = lambda n, d: n / d if d else None
+    def div(n, d):
+        return n / d if d else None
     return {"chip_count": len(values), "valid_pixels": total, **counts,
             "precision": div(counts["tp"], counts["tp"] + counts["fp"]),
             "recall": div(counts["tp"], counts["tp"] + counts["fn"]),

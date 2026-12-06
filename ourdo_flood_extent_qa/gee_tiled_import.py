@@ -154,7 +154,7 @@ def _verify_grid_alignment(gdal,files,*,diagnostics=False):
                 closer=getattr(ds,'Close',None)
                 if callable(closer):closer()
             ds=None
-    total=sum((r-l)*(b-t) for l,t,r,b in bounds)
+    total=sum((right-left)*(bottom-top) for left,top,right,bottom in bounds)
     left=min(b[0] for b in bounds);top=min(b[1] for b in bounds)
     right=max(b[2] for b in bounds);bottom=max(b[3] for b in bounds)
     if (right-left)*(bottom-top)>MAX_MOSAIC_PIXELS:

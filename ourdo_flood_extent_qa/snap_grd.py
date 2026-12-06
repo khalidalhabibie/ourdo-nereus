@@ -9,8 +9,14 @@ from pathlib import Path
 import re
 import subprocess
 import time
-import xml.etree.ElementTree as ET
+# Only used for generating SNAP graphs, and for parsing size-bounded SAFE
+# manifests after explicit DTD/entity rejection. This avoids a mandatory
+# defusedxml dependency not guaranteed by QGIS on Windows.
+import xml.etree.ElementTree as ET  # nosec B405
 from zipfile import ZipFile, BadZipFile
+
+MAX_SAFE_MANIFEST_BYTES = 5_000_000
+FORBIDDEN_XML_DECLARATION = re.compile(rb'<!\s*(?:DOCTYPE|ENTITY)\b', re.IGNORECASE)
 
 S1_GRD_NAME=re.compile(r'^S1[ABC]_IW_GRD[HF]_1S[DS][VH]_\d{8}T\d{6}_\d{8}T\d{6}_\d{6}_[0-9A-F]{6}_[0-9A-F]{4}', re.I)
 
@@ -21,8 +27,12 @@ def _manifest_from_path(filename):
         manifest=p/'manifest.safe'
         if not manifest.is_file():
             raise ValueError('SAFE directory has no manifest.safe')
+        if manifest.stat().st_size > MAX_SAFE_MANIFEST_BYTES:
+            raise ValueError('SAFE manifest is suspiciously large')
         return p,str(manifest),manifest.read_bytes()
     if p.is_file() and p.name.lower()=='manifest.safe' and p.parent.suffix.upper()=='.SAFE':
+        if p.stat().st_size > MAX_SAFE_MANIFEST_BYTES:
+            raise ValueError('SAFE manifest is suspiciously large')
         return p.parent,str(p),p.read_bytes()
     if p.is_file() and p.suffix.lower()=='.zip':
         try:
@@ -31,7 +41,7 @@ def _manifest_from_path(filename):
                 if len(names)!=1:
                     raise ValueError('ZIP must contain precisely one Sentinel-1 .SAFE/manifest.safe')
                 info=archive.getinfo(names[0])
-                if info.file_size>5_000_000:
+                if info.file_size>MAX_SAFE_MANIFEST_BYTES:
                     raise ValueError('SAFE manifest is suspiciously large')
                 return p,str(p),archive.read(info)
         except BadZipFile as exc:
@@ -54,8 +64,15 @@ def inspect_safe(filename):
         name=path.parent.name
     if not S1_GRD_NAME.match(name):
         raise ValueError('SAFE product name must be Sentinel-1 IW GRD (not SLC/OCN)')
+    # ESA SAFE manifests do not require a DTD. Block entity expansion and
+    # external declarations before the stdlib parser sees analyst-supplied XML.
+    # Reject UTF-16/NUL byte streams, which could conceal those declarations.
+    if len(xml) > MAX_SAFE_MANIFEST_BYTES:
+        raise ValueError('SAFE manifest is suspiciously large')
+    if b'\x00' in xml or FORBIDDEN_XML_DECLARATION.search(xml):
+        raise ValueError('SAFE XML cannot contain DTD/entity declarations or NUL bytes')
     try:
-        root=ET.fromstring(xml)
+        root=ET.fromstring(xml)  # nosec B314 - bounded, DTD/entity-free input
     except ET.ParseError as exc:
         raise ValueError('Invalid Sentinel-1 SAFE manifest XML') from exc
     platform=name[:3]
@@ -112,7 +129,9 @@ def find_gpt(gpt_path):
             raise FileNotFoundError('Install ESA SNAP with Sentinel-1 Toolbox, then select SNAP bin/gpt(.exe)')
         cmd=Path(located)
     cmd=cmd.expanduser().resolve()
-    if not cmd.is_file() or (cmd.suffix.lower() not in ('','.exe','.bat','.cmd')):
+    # Executable only: Windows shell wrappers (.bat/.cmd) are unsafe with
+    # variable graph paths even when Popen specifies shell=False.
+    if not cmd.is_file() or (cmd.suffix.lower() not in ('','.exe')):
         raise FileNotFoundError('GPT executable not found; point to SNAP installation bin/gpt(.exe)')
     return cmd
 
@@ -191,8 +210,9 @@ def preprocess_grd_pair(before, after, *, gpt, polarization, bbox, output_dir, p
         else:  # real GPT: stream logs to disk, allow QgsTask cancellation
             log=output/f'snap_{label}_gpt.log'
             with log.open('w',encoding='utf-8',errors='replace') as stream:
-                process=subprocess.Popen(command,stdout=stream,stderr=subprocess.STDOUT,
-                                         stdin=subprocess.DEVNULL,shell=False)
+                # Checked local SNAP GPT executable, fixed argument vector, no shell.
+                process=subprocess.Popen(command,stdout=stream,stderr=subprocess.STDOUT,  # nosec B603
+                                         stdin=subprocess.DEVNULL,shell=False)  # nosec B603
                 deadline=time.monotonic()+7200
                 try:
                     while process.poll() is None:

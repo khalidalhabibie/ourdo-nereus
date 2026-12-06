@@ -129,7 +129,8 @@ def find_compatible_python(*, executable=None, prefix=None, base_prefix=None,
     sdk_requirement(python_version)
     if probe is None:
         def probe(path):
-            return subprocess.run([str(path), '-c',
+            # QGIS/OSGeo4W-bundled interpreter candidates, version-probed; never a shell.
+            return subprocess.run([str(path), '-c',  # nosec B603
                 'import sys;print(str(sys.version_info.major)+"."+str(sys.version_info.minor))'],
                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
                 timeout=8, check=False)
@@ -172,7 +173,8 @@ def _private_pip_env(private_pip=None):
 def _verify_pip_available(interpreter, timeout_seconds=10, private_pip=None):
     """Probe the exact launcher, optionally with a profile-private pip directory."""
     try:
-        result = subprocess.run(
+        # The matched QGIS Python binary; literal pip module/option, shell disabled.
+        result = subprocess.run(  # nosec B603
             [str(interpreter), '-m', 'pip', '--version'],
             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
             stderr=subprocess.PIPE, text=True, check=False,
@@ -428,9 +430,11 @@ def _run_pip(command, logfile, canceled, timeout_seconds, *, private_pip=None):
     flags = subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0
     # Do not persist raw pip output: it can contain signed/proxy URLs.
     # The caller writes a bounded status stage and exit code instead.
-    with subprocess.Popen(command, stdin=subprocess.DEVNULL,
+    # The only runtime caller constructs fixed `python -m pip` options and an
+    # explicit pinned earthengine-api requirement; no shell is involved.
+    with subprocess.Popen(command, stdin=subprocess.DEVNULL,  # nosec B603
                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                          env=env, shell=False, creationflags=flags) as proc:
+                          env=env, shell=False, creationflags=flags) as proc:  # nosec B603
         deadline = time.monotonic() + timeout_seconds
         while proc.poll() is None:
             if canceled and canceled():

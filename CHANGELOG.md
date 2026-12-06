@@ -4,13 +4,23 @@ This file tracks **public distribution events** separately from internal develop
 
 ## Unreleased / pending QGIS submission
 
+### 0.13.1 — Experimental QGIS security remediation (ready for owner upload)
+
+- **Purpose:** address Bandit/Flake8 findings from the first QGIS submission under Plugin ID **7315**. No change to flood classification, raster classes, water masks, geospatial processing, or brand assets.
+- **Security:** synthetic orbit-direction constant no longer resembles a hardcoded password; local Sentinel-1 SAFE XML rejects oversized/DTD/entity declarations; SNAP command wrappers are rejected; subprocess calls have narrowly justified scan annotations and retain shell-free fixed arguments.
+- **Quality:** eliminate Flake8 E741 (ambiguous variable) and E731 (assigned lambda).
+- **Installer:** `ourdo_flood_extent_qa-0.13.1.zip`, SHA-256 `ab9b16f46817233f31a4e4435d2d06052723103387921282c77fa5ce4ab2ce80`; 55 plugin files, 7 changed from v0.13.0.
+- **Verification:** private [security patch PR #50](https://github.com/khalidalhabibie/ourdo-flood-extent-qa/pull/50), local 22/22 tests and ZIP integrity/byte parity checks, QGIS-like Bandit rules and Flake8 checks in CI. QGIS server's scan on this new ZIP remains **NOT YET RUN** until uploaded.
+- **Status:** `experimental=True`; not yet submitted or approved as v0.13.1. Upload as an additional version of the existing Nereus plugin, not as a separate new plugin.
+
+
 ### 0.13.0 — Experimental, first public submission candidate
 
 - **Decision:** 6 December 2026; explicit version rebaseline from the verified internal v0.12.20 package. This is not a feature release.
 - **Changes from 0.12.20:** QGIS metadata version, package README, public versioning policy and release notes only. The other 53 plugin files are unchanged byte-for-byte, including flood detection, map rendering, and geospatial processing.
 - **Package:** `ourdo_flood_extent_qa-0.13.0.zip`, SHA-256 `8f8575919d17ac4949db272eba88867d2b39cd0caf417dbd864b6a45f3427639`.
 - **Scope of verification:** 13/13 source tests, valid ZIP CRC and byte comparison against the reviewed v0.12.20 plugin. Native desktop installation of this newly numbered ZIP and QGIS repository approval are not independently verified.
-- **Status:** submission candidate, `experimental=True`; not a stable flood warning or a validated flood extent product. QGIS publication status must be updated separately after an actual upload/approval.
+- **QGIS status (6 December 2026):** uploaded as initial Plugin ID **7315**, but the uploaded v0.13.0 was **BLOCKED** by the security scanner; never approved or available as a public release. Not a validated flood warning.
 
 
 ### 0.12.20 — Experimental candidate

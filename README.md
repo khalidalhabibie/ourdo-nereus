@@ -4,7 +4,14 @@
 
 Use the right-side dock to review Sentinel-1 before/after imagery, work with existing classified flood rasters, and generate vector evidence and asset exposure summaries. Results are **candidate flood areas**, not a validated flood warning or proof of safety.
 
-## Version 0.13.0 — experimental publication candidate (first public version)
+## Version 0.13.1 — experimental security remediation candidate
+
+This release addresses the QGIS Plugin Repository security/quality scan for the
+initial v0.13.0 submission (ID 7315). It does not change flood detection,
+classification, scientific methodology, or map semantics. The optional SNAP GRD
+workflow rejects unsafe XML DTD/entity declarations and Windows .bat/.cmd
+executables; use the ESA SNAP GPT binary. This release does not imply validated
+flood extent accuracy.
 
 - A new job-first QGIS dock home presents **Create flood map** (GEE) and **Review existing map** (classified GeoTIFF); **Advanced tools** contains GFM (single observation/tile), Local SAR and SNAP. No processing capability was deleted.
 - A loaded raster is clearly identified as **map ready for review**, not a validated flood map. The optional next action is **Export flood map** (GeoPackage polygons, CSV/JSON/PDF analysis files); backend file formats and processing are unchanged.
@@ -71,7 +78,7 @@ Ourdo does not operate a required backend for this plugin. Some optional workflo
 - Source & issues: https://github.com/khalidalhabibie/ourdo-nereus
 - License: GNU GPL version 2 (see `LICENSE`). Review upstream datasets, artwork, and third-party software licenses separately.
 
-**Release status:** v0.13.0 experimental publication candidate (version/documentation update only from v0.12.20). This release has not yet been submitted or approved. GitHub Actions validated synthetic Linux PyQGIS and offline regression paths; desktop QGIS installation from the exact final ZIP, macOS/Windows behavior, independent flood-event accuracy, security/licensing review and named owner approval are still mandatory. Nereus is not a flood-warning service.
+**Release status:** v0.13.1 Experimental candidate following QGIS security scan remediation; not yet approved by the QGIS Plugin Repository. This release has not yet been submitted or approved. GitHub Actions validated synthetic Linux PyQGIS and offline regression paths; desktop QGIS installation from the exact final ZIP, macOS/Windows behavior, independent flood-event accuracy, security/licensing review and named owner approval are still mandatory. Nereus is not a flood-warning service.
 
 ## Security and release hygiene
 

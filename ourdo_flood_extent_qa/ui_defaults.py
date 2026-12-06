@@ -73,11 +73,13 @@ SAR_DEMO_SHA256 = {
     'before': 'f7d801e6e2587c08c2eb40e2c56a5d159e5abc468b114b09df9aebe0c85c0674',  # pragma: allowlist secret
     'after': '4d84dd5425ef97ab2c27d4908814e3a9cdb2d78fddefb7879cf0440156dfe4b6',  # pragma: allowlist secret
 }
+# Direction label for the synthetic orbit fixture, never an authentication secret.
+DEMO_DESCENDING_ORBIT = 'DESCENDING'
 SAR_DEMO_EXPECTED = {
     'before_date': '2026-11-01',
     'after_date': '2026-11-18',
     'relative_orbit': 42,
-    'orbit_pass': 'DESCENDING',
+    'orbit_pass': DEMO_DESCENDING_ORBIT,
     'polarization': 'VH',
     'units': 'db',
     'threshold_db': -3.0,
