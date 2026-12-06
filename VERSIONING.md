@@ -1,12 +1,12 @@
 # Versioning Policy — Ourdo Nereus
 
-Status: adopted 6 December 2026 for **future releases**. This policy does not retroactively rename any build, alter `metadata.txt`, publish a QGIS version or create a GitHub release.
+Status: adopted 6 December 2026. The owner selected **0.13.0** as the first public **Experimental** submission candidate, rebaselined from the verified 0.12.20 internal build. This decision does not imply a QGIS approval or a GitHub Release.
 
 ## Why the current version is 0.12.20
 
 - **29 November 2026:** `0.12.20` was introduced as an internal UAT candidate in private [PR #41](https://github.com/khalidalhabibie/ourdo-flood-extent-qa/pull/41). Earlier 0.x versions were iterative development/test builds, not a sequence of officially published QGIS releases.
 - **6 December 2026:** the reviewed source for `0.12.20` was first committed publicly in `ourdo-nereus` ([source commit](https://github.com/khalidalhabibie/ourdo-nereus/commit/60815e867041adcb2eb37bf52769b80b664e4163)). Public source availability is **not** equivalent to a GitHub Release, QGIS submission or QGIS approval.
-- Keep `0.12.20` as the version of the current experimental installer. Do **not** reset to `0.1.0` or rename to `1.0.0` merely to make the first public release look cleaner.
+- The verified `0.12.20` installer remains a historical internal candidate. On 6 December 2026, the product owner chose `0.13.0` for the first public Experimental submission. This is a **one-time release-version rebaseline**, not evidence of new features; code and processing behavior remain unchanged. Do not use `1.0.0` until a separate stable-release review and approval.
 
 ## Rules starting with the next release
 

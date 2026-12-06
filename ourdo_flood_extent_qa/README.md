@@ -4,14 +4,14 @@
 
 Use the right-side dock to review Sentinel-1 before/after imagery, work with existing classified flood rasters, and generate vector evidence and asset exposure summaries. Results are **candidate flood areas**, not a validated flood warning or proof of safety.
 
-## Version 0.12.20 — experimental publication candidate
+## Version 0.13.0 — experimental publication candidate (first public version)
 
 - A new job-first QGIS dock home presents **Create flood map** (GEE) and **Review existing map** (classified GeoTIFF); **Advanced tools** contains GFM (single observation/tile), Local SAR and SNAP. No processing capability was deleted.
 - A loaded raster is clearly identified as **map ready for review**, not a validated flood map. The optional next action is **Export flood map** (GeoPackage polygons, CSV/JSON/PDF analysis files); backend file formats and processing are unchanged.
 - Selecting a raster in the QGIS layer dropdown now attempts provenance autofill from matching GFM, local SAR or Earth Engine sidecar/receipt. GFM observation timestamp may be accepted from source metadata; Local SAR after-date and Earth Engine After *window end* require an explicit user date check. Unknown date starts **unselected**, not as today's date. Manual metadata is still required when absent; no provenance is invented.
 - Categorical Ourdo flood raster values: **1** candidate; **0** assessed no candidate (NOT guaranteed dry); **255** excluded/unobserved/unknown. Do not equate 255 with permanent water. SAR QA classes have separate semantics and are not the flood raster categories; check source-specific legends for imported masks.
 - Earth Engine connection UI links to Google's Cloud project setup, noncommercial quota tiers and commercial-use requirements. Nereus does not infer whether the user's billing plan is free or paid.
-- **Release status:** Development candidate; not approved on the official QGIS Plugin Repository. The package must pass security, licensing, exact ZIP, independent scientific review, macOS/Windows QGIS UAT and owner release approval before publication. The Google Earth Engine algorithm and detection threshold are unchanged in this preparation.
+- **Release status:** Development candidate; not approved on the official QGIS Plugin Repository. The plugin remains Experimental. Published source and QGIS submission do not imply independently validated scientific accuracy or fully verified macOS/Windows functionality. The Google Earth Engine algorithm and detection threshold are unchanged in this preparation.
 
 ## Workflows
 
@@ -41,7 +41,7 @@ For a controlled one-scene comparison, choose **Exact Before / After scenes (adv
 
 **Interpretation:** the period mode uses **date-window mosaics**, not a verified flood-event composite or a median temporal estimator. Different acquisition dates may reflect changing water extent. The plugin does not automatically establish the day a flood started, the peak flood extent, or accuracy. Confirm orbit, polarisation, scene count, overlapping observed AOI, dates and independent reference data before scientific/operational use.
 
-Saved studies still store the AOI and a *broad* search window, not all four period dates. Re-enter the Before/After dates when reopening a study. The Before/After date-window behavior described here is available in the v0.12.20 source. Publication requires verification of the exact candidate ZIP, not an older tester build.
+Saved studies still store the AOI and a *broad* search window, not all four period dates. Re-enter the Before/After dates when reopening a study. The Before/After date-window behavior described here is available in this v0.13.0 package (originally verified in v0.12.20). Publication requires verification of the exact candidate ZIP, not an older tester build.
 
 ## Optional dependencies and network usage
 
@@ -71,7 +71,7 @@ Ourdo does not operate a required backend for this plugin. Some optional workflo
 - Source & issues: https://github.com/khalidalhabibie/ourdo-nereus
 - License: GNU GPL version 2 (see `LICENSE`). Review upstream datasets, artwork, and third-party software licenses separately.
 
-**Release status:** v0.12.20 experimental publication candidate. This release has not yet been submitted or approved. GitHub Actions validated synthetic Linux PyQGIS and offline regression paths; desktop QGIS installation from the exact final ZIP, macOS/Windows behavior, independent flood-event accuracy, security/licensing review and named owner approval are still mandatory. Nereus is not a flood-warning service.
+**Release status:** v0.13.0 experimental publication candidate (version/documentation update only from v0.12.20). This release has not yet been submitted or approved. GitHub Actions validated synthetic Linux PyQGIS and offline regression paths; desktop QGIS installation from the exact final ZIP, macOS/Windows behavior, independent flood-event accuracy, security/licensing review and named owner approval are still mandatory. Nereus is not a flood-warning service.
 
 ## Security and release hygiene
 
@@ -84,7 +84,7 @@ The optional Earth Engine SDK installer runs only after confirmation and now use
 - ESA SNAP GPT is installed separately; no SNAP binaries are bundled. Verify its license for your deployment.
 - QGIS 4/Qt6 compatibility has **not** been tested or claimed. For QGIS 3.28+ source compatibility is targeted; Windows/macOS/Linux UAT remains pending.
 
-**Assessment:** v0.12.20 has automated PyQGIS Linux integration and headless regression evidence for tested synthetic inputs. It has no independent event-accuracy certification, no cross-platform installation sign-off and no marketplace approval. Consult the repository release checklist.
+**Assessment:** v0.13.0 inherits the unchanged plugin implementation with automated PyQGIS Linux integration and headless regression evidence for tested synthetic inputs. It has no independent event-accuracy certification, no cross-platform installation sign-off and no marketplace approval. Consult the repository release checklist.
 
 ## v0.12.10 Release packaging safety
 
