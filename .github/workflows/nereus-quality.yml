@@ -1,0 +1,58 @@
+name: Nereus quality gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# Public PRs run without credentials for publishing, deployment or QGIS accounts.
+permissions:
+  contents: read
+
+concurrency:
+  group: nereus-quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-tests-and-package:
+    name: offline-tests-and-package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install offline test dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends python3-numpy
+
+      - name: Run offline regression tests
+        run: /usr/bin/python3 -m unittest discover -s tests -v
+
+      - name: Compile Python sources
+        run: /usr/bin/python3 -m compileall -q ourdo_flood_extent_qa scripts
+
+      - name: Validate deterministic QGIS ZIP build
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$(/usr/bin/python3 scripts/package_plugin.py)"
+          test -f "$archive"
+          /usr/bin/python3 - "$archive" <<'PY'
+          from pathlib import Path
+          import hashlib
+          import sys
+          from zipfile import ZipFile
+          archive = Path(sys.argv[1])
+          with ZipFile(archive) as z:
+              assert z.testzip() is None, "ZIP CRC mismatch"
+              assert z.namelist() and all(
+                  item.startswith("ourdo_flood_extent_qa/") for item in z.namelist()
+              ), "Unexpected ZIP paths"
+          print("Candidate ZIP SHA-256:", hashlib.sha256(archive.read_bytes()).hexdigest())
+          print("CI-only packaging verification; ZIP not published or uploaded.")
+          PY
