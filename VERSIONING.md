@@ -36,7 +36,10 @@ This is a conservative project convention while major is zero. Official Semantic
 
 ## 1.0.0 promotion
 
-Version `1.0.0` requires an explicit product-owner decision backed by reliable native QGIS workflows, reviewed failure handling, tested compatibility claims, security/licensing review and appropriately limited scientific claims. Passing unit tests alone does not qualify. Do not claim flood-warning, flood-depth or independently verified flood accuracy without relevant evidence.
+**Owner direction (7 December 2026):** promote Nereus directly from the public 0.13.1 Experimental series to **1.0.0** with `experimental=False` on the existing QGIS plugin listing. Stable means a supported product baseline for the documented QGIS 3 workflows; it does not certify flood extent accuracy, ground-truth validation, flood warnings or every cross-platform configuration. The v1.0.0 source PR and artifact checks are release preparation; official QGIS submission and approval remain separate until confirmed.
+
+
+Version `1.0.0` is the first owner-selected stable product baseline for the documented workflows, informed by earlier native QGIS smoke tests and automated regression. Release execution still requires exact-package CI verification, security/licensing findings review and owner-controlled publication. Do not claim flood-warning, flood-depth or independently verified flood accuracy without independent evidence.
 
 References: [SemVer](https://semver.org/); [QGIS version-ordering FAQ](https://plugins.qgis.org/docs/faq); [QGIS publishing guidelines](https://plugins.qgis.org/docs/publish).
 

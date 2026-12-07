@@ -2,12 +2,12 @@
 
 This file tracks **public distribution events** separately from internal development/UAT iterations.
 
-## 0.13.2 — Regular QGIS marketplace candidate (7 December 2026)
+## 1.0.0 — First stable QGIS product release candidate (7 December 2026)
 
 - `experimental=False`: enables standard QGIS Plugin Manager discovery when QGIS approves the new version.
 - No change to algorithms, UI workflows, raster semantics, or export formats; prior security fixes retained.
 - Flood results remain analyst-reviewed candidate evidence, not authoritative warnings or independently certified accuracy.
-- ZIP publication, server security scan and 0.13.2 approval must be confirmed separately.
+- ZIP publication, server security scan and 1.0.0 approval must be confirmed separately.
 
 ## Previous candidate history
 

@@ -60,11 +60,11 @@ jobs:
           print("CI-only packaging verification; ZIP not published or uploaded.")
           PY
 
-      - name: Store exact 0.13.2 candidate ZIP as workflow artifact
+      - name: Store exact 1.0.0 candidate ZIP as workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ourdo-nereus-0.13.2-zip
-          path: ourdo_flood_extent_qa-0.13.2.zip
+          name: ourdo-nereus-1.0.0-zip
+          path: ourdo_flood_extent_qa-1.0.0.zip
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
