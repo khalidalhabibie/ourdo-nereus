@@ -2,7 +2,14 @@
 
 This file tracks **public distribution events** separately from internal development/UAT iterations.
 
-## Unreleased / pending QGIS submission
+## 1.0.0 — First stable QGIS product release candidate (7 December 2026)
+
+- `experimental=False`: enables standard QGIS Plugin Manager discovery when QGIS approves the new version.
+- No change to algorithms, UI workflows, raster semantics, or export formats; prior security fixes retained.
+- Flood results remain analyst-reviewed candidate evidence, not authoritative warnings or independently certified accuracy.
+- ZIP publication, server security scan and 1.0.0 approval must be confirmed separately.
+
+## Previous candidate history
 
 ### 0.13.1 — Experimental QGIS security remediation (ready for owner upload)
 
@@ -11,7 +18,7 @@ This file tracks **public distribution events** separately from internal develop
 - **Quality:** eliminate Flake8 E741 (ambiguous variable) and E731 (assigned lambda).
 - **Installer:** `ourdo_flood_extent_qa-0.13.1.zip`, SHA-256 `ab9b16f46817233f31a4e4435d2d06052723103387921282c77fa5ce4ab2ce80`; 55 plugin files, 7 changed from v0.13.0.
 - **Verification:** private [security patch PR #50](https://github.com/khalidalhabibie/ourdo-flood-extent-qa/pull/50), local 22/22 tests and ZIP integrity/byte parity checks, QGIS-like Bandit rules and Flake8 checks in CI. QGIS server's scan on this new ZIP remains **NOT YET RUN** until uploaded.
-- **Status:** `experimental=True`; not yet submitted or approved as v0.13.1. Upload as an additional version of the existing Nereus plugin, not as a separate new plugin.
+- **Status:** `experimental=True`; v0.13.1 is listed on the QGIS plugin repository as an Experimental version as of 7 December 2026. Upload subsequent versions to this same plugin listing.
 
 
 ### 0.13.0 — Experimental, first public submission candidate
