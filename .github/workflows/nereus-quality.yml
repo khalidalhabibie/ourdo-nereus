@@ -36,6 +36,9 @@ jobs:
       - name: Compile Python sources
         run: /usr/bin/python3 -m compileall -q ourdo_flood_extent_qa scripts
 
+      - name: Verify reviewed source manifest
+        run: sha256sum --check SOURCE_MANIFEST.sha256
+
       - name: Validate deterministic QGIS ZIP build
         shell: bash
         run: |
@@ -56,3 +59,12 @@ jobs:
           print("Candidate ZIP SHA-256:", hashlib.sha256(archive.read_bytes()).hexdigest())
           print("CI-only packaging verification; ZIP not published or uploaded.")
           PY
+
+      - name: Store exact 0.13.2 candidate ZIP as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ourdo-nereus-0.13.2-zip
+          path: ourdo_flood_extent_qa-0.13.2.zip
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
