@@ -23,18 +23,18 @@ v1.0.0 marks Ourdo Nereus's first stable, non-Experimental product release for i
 
 ## Polygon Evidence Review (next-release feature; not part of v1.0.0)
 
-A feature-branch workflow adds a **Review candidate polygons** entry to the NEREUS dock, after **Export flood map** creates \`flood_extent.gpkg\`. This is a proposed next-release feature and must not be presented as part of the marketplace v1.0.0 package until its separate release gates are met.
+A feature-branch workflow adds a **Review candidate polygons** entry to the NEREUS dock, after **Export flood map** creates `flood_extent.gpkg`. This is a proposed next-release feature and must not be presented as part of the marketplace v1.0.0 package until its separate release gates are met.
 
-1. Load \`flood_extent.gpkg\` into QGIS (typically added by NEREUS's existing Evidence export).
+1. Load `flood_extent.gpkg` into QGIS (typically added by NEREUS's existing Evidence export).
 2. Open **NEREUS → Review candidate polygons**, select the candidate polygon layer, and use the QGIS map select tool to select **one** polygon.
 3. Click **Load selection**; review the recorded candidate ID and source area. Choose **Pending**, **Accepted by analyst**, or **Rejected by analyst**. Accepted/rejected require a reason; optional notes are plain text.
 4. Click **Apply decision** to stage an analyst decision. Repeat for relevant polygons.
-5. Use **Save review as GeoPackage…** to create a **new** \`.gpkg\` file. It contains the unmodified \`flood_extent\` candidate table plus attribute tables \`nereus_polygon_reviews\` and \`nereus_review_metadata\`. Unreviewed candidates are retained as Pending.
+5. Use **Save review as GeoPackage…** to create a **new** `.gpkg` file. It contains the unmodified `flood_extent` candidate table plus attribute tables `nereus_polygon_reviews` and `nereus_review_metadata`. Unreviewed candidates are retained as Pending.
 6. Open the saved GeoPackage in QGIS to resume review. Save further decisions using a **new filename**; original input and previous review files are never overwritten.
 
 **Interpretation:** Accepted or Rejected is the analyst's decision about a candidate polygon, **not** field-verified inundation, flood accuracy, or safety. No new classification is run; raster classes 0/1/255 are unchanged, and excluded/unobserved (255) must never be treated as known dry land. Source metadata is carried where available; dates entered by the operator are labelled as such, not verified acquisition timestamps.
 
-**Limitations:** P0 is single-reviewer, local-file-only and requires a NEREUS-format \`flood_extent\` GeoPackage. It does not support arbitrary GIS layers, concurrent editors, authoritative validation, cloud synchronization, confidence scoring, or report redesign. Save As copies the source GeoPackage and needs disk capacity. Native macOS/Windows/Linux QGIS map-selection, GeoPackage round-trip and UI testing are required before release.
+**Limitations:** P0 is single-reviewer, local-file-only and requires a NEREUS-format `flood_extent` GeoPackage. It does not support arbitrary GIS layers, concurrent editors, authoritative validation, cloud synchronization, confidence scoring, or report redesign. Save As copies the source GeoPackage and needs disk capacity. Native macOS/Windows/Linux QGIS map-selection, GeoPackage round-trip and UI testing are required before release.
 
 ## Install
 
