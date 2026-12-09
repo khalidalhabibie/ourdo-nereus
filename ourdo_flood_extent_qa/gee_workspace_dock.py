@@ -86,6 +86,9 @@ class OurdoFloodDock(QDockWidget):
                   'Generate Sentinel-1 candidate flood mapping with Google Earth Engine.', 'gee')
         add_route('Review existing map',
                   'Open a classified flood GeoTIFF, inspect classes, then export GIS outputs.', 'mask')
+        add_route('Review candidate polygons',
+                  'Assess polygon evidence from an exported flood_extent GeoPackage.',
+                  'polygon_review')
         sar = QPushButton('Advanced tools ▾')
         sar.setObjectName('ourdoRoute')
         sar.setMinimumHeight(40)
