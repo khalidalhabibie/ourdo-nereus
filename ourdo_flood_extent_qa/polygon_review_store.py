@@ -141,7 +141,8 @@ def _source_summary(path):
     # Explicitly describe an operator-entered date, not a verified acquisition.
     return {k: str(obj[k])[:500] for k in
             ("input_raster_sha256", "event_date_entered_by_user",
-             "source_entered_by_user", "generated_utc") if obj.get(k) is not None}
+             "source_entered_by_user", "generated_utc", "coverage_status",
+             "result_status") if obj.get(k) is not None}
 
 
 def export_review_package(source_path, destination_path, updates):
