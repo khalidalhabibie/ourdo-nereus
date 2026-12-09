@@ -128,7 +128,11 @@ def make_polygon_review_dialog(iface):
 
     def load_layer(layer):
         if not confirm_switch():
-            # Keep the form disabled rather than silently discard edits.
+            # Never let the combo point at a different layer while unsaved edits
+            # still belong to the previous source.
+            layers.blockSignals(True)
+            layers.setLayer(state["layer"])
+            layers.blockSignals(False)
             apply.setEnabled(state["fid"] is not None)
             return
         reset_selection()
@@ -155,9 +159,20 @@ def make_polygon_review_dialog(iface):
                 evidence = json.loads(meta.get("evidence_summary_json", "{}"))
             except ValueError:
                 evidence = {}
+            # For original NEREUS exports, evidence.json accompanies the GPKG
+            # (rather than being embedded until a review has been saved).
+            if not evidence:
+                sidecar = path.parent / "evidence.json"
+                if sidecar.is_file() and sidecar.stat().st_size <= 1024 * 1024:
+                    try:
+                        evidence = json.loads(sidecar.read_text(encoding="utf-8"))
+                    except (OSError, ValueError, UnicodeError):
+                        evidence = {}
+            if not isinstance(evidence, dict):
+                evidence = {}
             entered_date = evidence.get("event_date_entered_by_user")
             hint = ("Date entered by operator: " + str(entered_date)
-                    if entered_date else "Observation date: not available in review package")
+                    if entered_date else "Observation date: unknown")
             source_label.setText(
                 str(source) + " · " + str(summary["candidate_count"]) +
                 " candidate polygons\n" + hint
