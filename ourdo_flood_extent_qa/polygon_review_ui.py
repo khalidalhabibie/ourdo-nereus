@@ -150,6 +150,8 @@ def make_polygon_review_dialog(iface):
             uri = layer.source()
             if "|layername=" in uri and "|layername=flood_extent" not in uri:
                 raise ValueError("Select the flood_extent layer, not a QA or review layer.")
+            if not {"area_ha", "qa_status"}.issubset(set(layer.fields().names())):
+                raise ValueError("Select a NEREUS candidate polygon layer with area_ha and qa_status.")
             path = Path(uri.split("|", 1)[0]).resolve()
             summary = load_review_package(path)
             state.update(layer=layer, path=path, saved=summary["reviews"])
@@ -173,13 +175,19 @@ def make_polygon_review_dialog(iface):
             entered_date = evidence.get("event_date_entered_by_user")
             hint = ("Date entered by operator: " + str(entered_date)
                     if entered_date else "Observation date: unknown")
+            origin = evidence.get("source_entered_by_user")
+            coverage = evidence.get("coverage_status")
+            if origin:
+                hint += "\nSource/method entered by operator: " + str(origin)[:160]
+            if coverage:
+                hint += "\nRecorded coverage status: " + str(coverage)[:80]
             source_label.setText(
                 str(source) + " · " + str(summary["candidate_count"]) +
                 " candidate polygons\n" + hint
             )
             save.setEnabled(True)
             set_feedback("Use the QGIS selection tool to select one polygon, then Load selection.")
-        except (ValueError, OSError, Exception) as exc:
+        except Exception as exc:
             source_label.setText("Cannot review selected layer")
             set_feedback(str(exc))
 
