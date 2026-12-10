@@ -234,12 +234,19 @@ class FloodExtentPlugin:
             'grd': lambda: self.local_sar_dialog(True),
             'gfm': self.import_gfm,
             'mask': self.run,
+            'polygon_review': self.review_polygons,
             'legacy': self.prepare_gee,
         }
         handler = dispatch.get(route)
         if handler is None:
             raise ValueError('Unknown Ourdo workflow.')
         handler()
+
+    def review_polygons(self, _checked=False):
+        """Review candidate polygons without changing the source flood result."""
+        from .polygon_review_ui import make_polygon_review_dialog
+        dialog = make_polygon_review_dialog(self.iface)
+        self._dock_form(dialog, 'polygon_review')
 
     def _dock_form(self, dialog, route):
         if self._gee_dock is None:
