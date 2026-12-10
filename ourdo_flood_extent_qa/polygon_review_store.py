@@ -235,7 +235,16 @@ def export_review_package(source_path, destination_path, updates):
                 db.commit()
             if dest.exists():
                 raise FileExistsError("Destination appeared while exporting; not overwriting.")
-            os.replace(stage, dest)
+            # Publishing with os.replace would overwrite a file created after
+            # the existence check above. A hard link claims the name atomically
+            # without ever clobbering another export. Stage and destination
+            # are on the same filesystem.
+            try:
+                os.link(stage, dest)
+            except FileExistsError as exc:
+                raise FileExistsError(
+                    "Destination appeared while exporting; not overwriting."
+                ) from exc
             return {"path": str(dest), "candidate_count": len(candidates),
                     "counts": counts, "source_id": source_id}
         finally:

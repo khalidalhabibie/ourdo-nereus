@@ -2,6 +2,8 @@
 import hashlib
 from pathlib import Path
 import sqlite3
+import os
+from unittest.mock import patch
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -118,6 +120,23 @@ class PolygonReviewTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "geometry differs"):
             export_review_package(first, next_path, {})
         self.assertFalse(next_path.exists())
+
+    def test_file_created_during_publication_is_never_overwritten(self):
+        """Another process can create dest after our initial exists check."""
+        dest = self.root / "race-review.gpkg"
+        real_link = os.link
+
+        def competing_writer(stage, target):
+            Path(target).write_bytes(b"existing-other-file")
+            return real_link(stage, target)
+
+        with patch("ourdo_flood_extent_qa.polygon_review_store.os.link",
+                   side_effect=competing_writer):
+            with self.assertRaisesRegex(FileExistsError, "Destination appeared"):
+                export_review_package(self.source, dest, {})
+
+        self.assertEqual(dest.read_bytes(), b"existing-other-file")
+        self.assertEqual(list(self.root.glob(".nereus-review-*")), [])
 
     def test_empty_candidate_result_is_valid(self):
         empty = self.root / "no-candidates.gpkg"
